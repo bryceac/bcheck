@@ -35,60 +35,30 @@ pub struct Transaction {
 }
 
 impl Transaction {
-    /// create empty Transaction object.
-    /* pub fn new() -> Transaction {
-        /* Transaction {
-            date: Local::now(),
-            check_number: None,
-            category: None,
-            vendor: String::new(),
-            memo: String::new(),
-            amount: default_float(),
-            transaction_type: TransactionType::Withdrawal,
-            is_reconciled: default_reconciled()
-
-        } */
+    pub fn builder() ->  TransactionBuilder {
+        TransactionBuilder::default()
     }
 
     /// create a transaction directly from a string.
     pub fn from_string(s: &str) -> Transaction {
         let components: Vec<&str> = s.split('\t').collect();
 
-        /* Transaction {
-            date: if let Ok(transaction_date) = components[0].to_string().local_datetime() {
-                transaction_date
-            } else {
-                Local::now()
-            },
-            check_number: if components[1].to_string().is_empty() {
-                None
-            } else {
-                if let Ok(value) = components[1].parse::<u32>() {
-                    Some(value)
-                } else {
-                    None
-                }
-            },
-            category: if components[3].to_string().is_empty() {
-                None
-            } else {
-                Some(components[3].to_string())
-            },
-            vendor: components[4].to_string(),
-            memo: components[5].to_string(),
-            amount: if components[6].to_string().is_empty() {
-                OrderedFloat(components[7].parse::<f64>().ok().unwrap_or_else(|| 0.0))
-            } else {
-                OrderedFloat(components[6].parse::<f64>().ok().unwrap_or_else(|| 0.0))
-            },
-            transaction_type: if components[6].to_string().is_empty() {
-                TransactionType::Withdrawal
-            } else {
-                TransactionType::Deposit
-            },
-            is_reconciled: components[2].to_string() == "Y"
-        } */
-    } */
+        Transaction::builder()
+        .set_date(components[0].to_string().as_str())
+        .set_check_number(if components[1].to_string().is_empty() {
+            0
+        } else if let Ok(value) = components[1].parse::<u32>() {
+            value
+        } else {
+            0
+        })
+        .set_category(components[3].to_string().as_str())
+        .set_vendor(components[4].to_string().as_str())
+        .set_memo(components[5].to_string().as_str())
+        .set_amount_and_type(components[6].parse::<f64>().unwrap_or(0.0))
+        .set_reconciled(components[2].to_string() == "Y")
+        .build()
+    }
 
     /// presents a string version of the transaction.
     pub fn to_string(&self) -> String {
@@ -163,11 +133,11 @@ pub struct TransactionBuilder {
     date: Option<NaiveDate>,
     check_number: Option<u32>,
     category: Option<String>,
-    vendor: Option<String>,
-    memo: Option<String>,
-    amount: Option<f64>,
-    transaction_type: Option<TransactionType>,
-    is_reconciled: Option<bool>
+    vendor: String,
+    memo: String,
+    amount: f64,
+    transaction_type: TransactionType,
+    is_reconciled: bool
 }
 
 impl TransactionBuilder {
@@ -188,25 +158,38 @@ impl TransactionBuilder {
     }
 
     pub fn set_check_number(&mut self, c: u32) -> &mut Self {
-        self.check_number = Some(c);
+        self.check_number = if c > 0 {
+            Some(c)
+        } else {
+            None   
+        };
 
         self
     }
 
+    /**
+     * set the category for a transaction.
+     * If an empty string is provided, the category
+     * with be None.
+     */
     pub fn set_category(&mut self, c: &str) -> &mut Self {
-        self.category = Some(c.to_string());
+        self.category = if c.is_empty() {
+            None
+        } else {
+            Some(c.to_string())
+        };
 
         self
     }
 
     pub fn set_vendor(&mut self, v: &str) -> &mut Self {
-        self.vendor = Some(v.to_string());
+        self.vendor = v.to_string();
 
         self
     }
 
     pub fn set_memo(&mut self, m: &str) -> &mut Self {
-        self.memo = Some(m.to_string());
+        self.memo = m.to_string();
 
         self
     }
@@ -219,19 +202,19 @@ impl TransactionBuilder {
      * as a withdrawal.
      */
     pub fn set_amount_and_type(&mut self, a: f64) -> &mut Self {
-        self.amount = Some(a.abs());
+        self.amount = a.abs();
 
         self.transaction_type = if a > 0.0 {
-            Some(TransactionType::Deposit)
+            TransactionType::Deposit
         } else {
-            Some(TransactionType::Withdrawal)
+            TransactionType::Withdrawal
         };
 
         self
     }
 
     pub fn set_reconciled(&mut self, r: bool) -> &mut Self {
-        self.is_reconciled = Some(r);
+        self.is_reconciled = r;
 
         self
     }
@@ -246,11 +229,11 @@ impl TransactionBuilder {
             date: self.date.unwrap_or(today()), 
             check_number: self.check_number, 
             category: self.category.clone(), 
-            vendor: self.vendor.clone().unwrap_or(String::default()), 
-            memo: self.memo.clone().unwrap_or(String::default()), 
-            amount: OrderedFloat::<f64>(self.amount.unwrap_or(0.0)), 
-            transaction_type: self.transaction_type.clone().unwrap_or(TransactionType::Withdrawal), 
-            is_reconciled: self.is_reconciled.unwrap_or(false) 
+            vendor: self.vendor.clone(), 
+            memo: self.memo.clone(), 
+            amount: OrderedFloat::<f64>(self.amount), 
+            transaction_type: self.transaction_type.clone(), 
+            is_reconciled: self.is_reconciled 
         }
     }
 }
