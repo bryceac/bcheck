@@ -218,9 +218,10 @@ mod tests {
         .set_vendor("Sam Hill Credit Union")
         .set_memo("Open Account")
         .set_amount_and_type(500.0)
+        .set_reconciled(true)
         .build();
 
-        assert!(transaction.to_string() == expected_string)
+        assert_eq!(transaction.to_string(), expected_string)
     }
 
     #[test]
@@ -228,12 +229,13 @@ mod tests {
         let expected_string = "2021-07-08\t\tN\tGifts\tFake Street Electronics\tHead set\t\t200.00";
         let transaction = Transaction::builder()
                 .set_date("2021-7-8")
+                .set_category("Gifts")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
                 .set_amount_and_type(-200.0)
                 .build();
 
-        assert!(transaction.to_string() == expected_string)
+        assert_eq!(transaction.to_string(), expected_string)
     }
 
     #[test]
@@ -242,14 +244,16 @@ mod tests {
         let transaction = Transaction::builder()
                 .set_date("2021-7-8")
                 .set_check_number(1260)
+                .set_category("Opening Balance")
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
                 .set_amount_and_type(500.0)
+                .set_reconciled(true)
                 .build();
 
         let record = Record::from("FF04C3DC-F0FE-472E-8737-0F4034C049F0", transaction);
 
-        assert!(record.to_string() == expected_string)
+        assert_eq!(record.to_string(), expected_string)
     }
 
     #[test]
