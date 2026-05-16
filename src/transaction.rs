@@ -174,6 +174,12 @@ pub struct TransactionBuilder {
 }
 
 impl TransactionBuilder {
+
+    /**
+     * assign a date to the transaction. 
+     * If the provided date string is not in YYYY-MM-DD format, 
+     * or cannot be parsed, the current date will be assigned.
+    */
     pub fn set_date(&mut self, d: &str) -> &mut Self {
         self.date = if let Ok(naive_date) = NaiveDate::parse_from_str(d, transaction_date_format::FORMAT) {
             Some(naive_date)
@@ -185,29 +191,36 @@ impl TransactionBuilder {
     }
 
     pub fn set_check_number(&mut self, c: u32) -> &mut Self {
-        self.check_number = Some(c)
+        self.check_number = Some(c);
 
         self
     }
 
     pub fn set_category(&mut self, c: &str) -> &mut Self {
-        self.category = Some(c)
+        self.category = Some(c.to_string());
 
         self
     }
 
     pub fn set_vendor(&mut self, v: &str) -> &mut Self {
-        self.vendor = Some(v.to_string())
+        self.vendor = Some(v.to_string());
 
         self
     }
 
     pub fn set_memo(&mut self, m: &str) -> &mut Self {
-        self.memo = Some(m);
+        self.memo = Some(m.to_string());
 
         self
     }
 
+    /** set the amount exchanged in the transaction and its kind.
+     * For example, if a positive value greater than 0.0 were given,
+     * the transaction would be marked as a deposit.
+     * 
+     * If the amount is less than or equal to zero, it will be viewed
+     * as a withdrawal.
+     */
     pub fn set_amount_and_type(&mut self, a: f64) -> &mut Self {
         self.amount = Some(abs(a));
 
@@ -222,6 +235,24 @@ impl TransactionBuilder {
 
     pub fn set_reconciled(&mut self, r: bool) -> &mut Self {
         self.is_reconciled = Some(r)
+    }
+
+    /**
+     * create a transaction from the given information.
+     * If no parameters were set by the respective setter methods,
+     * default values will be provided.
+     */
+    pub fn build(&self) -> Transaction {
+        Transaction { 
+            date: self.date.unwrap_or(today()), 
+            check_number: self.check_number, 
+            category: self.category, 
+            vendor: self.vendor.unwrap_or(String::default()), 
+            memo: self.memo.unwrap_or(""), 
+            amount: OrderedFloat::<f64>(self.amount.unwrap_or(0.0)), 
+            transaction_type: self.transaction_type.unwrap_or(TransactionType::Withdrawal), 
+            is_reconciled: self.is_reconciled.unwrap_or(false) 
+        }
     }
 }
 
