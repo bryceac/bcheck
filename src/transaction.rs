@@ -20,8 +20,8 @@ use std::fmt;
 #[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialOrd, Ord)]
 pub struct Transaction {
     #[serde(with = "transaction_date_format")]
-    #[serde(default = "Local::now")]
-    pub date: DateTime<Local>,
+    #[serde(default = "today")]
+    pub date: NaiveDate,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub check_number: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -251,4 +251,8 @@ fn default_reconciled() -> bool {
 
 fn is_default_reconciled(v: &bool) -> bool {
     *v == default_reconciled()
+}
+
+fn today() -> NaiveDate {
+    Local::now().date_naive()
 }
