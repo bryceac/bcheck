@@ -218,7 +218,7 @@ mod tests {
         .set_vendor("Sam Hill Credit Union")
         .set_memo("Open Account")
         .set_amount_and_type(500.0)
-        .set_reconciled(true)
+        .set_is_reconciled(true)
         .build();
 
         assert_eq!(transaction.to_string(), expected_string)
@@ -248,7 +248,7 @@ mod tests {
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
                 .set_amount_and_type(500.0)
-                .set_reconciled(true)
+                .set_is_reconciled(true)
                 .build();
 
         let record = Record::from("FF04C3DC-F0FE-472E-8737-0F4034C049F0", transaction);
@@ -267,7 +267,7 @@ mod tests {
         .set_vendor("Sam Hill Credit Union")
         .set_memo("Open Account")
         .set_amount_and_type(500.0)
-        .set_reconciled(true)
+        .set_is_reconciled(true)
         .build();
 
         assert_eq!(Transaction::from_string(transaction_string), expected_transaction)

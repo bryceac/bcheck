@@ -66,7 +66,7 @@ impl Transaction {
 
             credit
         })
-        .set_reconciled(components[2].to_string() == "Y")
+        .set_is_reconciled(components[2].to_string() == "Y")
         .build()
     }
 
@@ -229,7 +229,7 @@ impl TransactionBuilder {
         self
     }
 
-    pub fn set_reconciled(&mut self, r: bool) -> &mut Self {
+    pub fn set_is_reconciled(&mut self, r: bool) -> &mut Self {
         self.is_reconciled = r;
 
         self
