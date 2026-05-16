@@ -28,7 +28,7 @@ pub struct Transaction {
     pub memo: String,
     #[serde(default = "default_float")]
     pub amount: OrderedFloat<f64>,
-    #[serde(rename = "type")]
+    #[serde(rename = "type", default="TransactionType::default", skip_serializing_if = "is_default_type")]
     pub transaction_type: TransactionType,
     #[serde(default = "default_reconciled", skip_serializing_if = "is_default_reconciled")]
     pub is_reconciled: bool
@@ -287,4 +287,8 @@ fn is_default_reconciled(v: &bool) -> bool {
 
 fn today() -> NaiveDate {
     Local::now().date_naive()
+}
+
+fn is_default_type(t: TransactionType) -> bool {
+    t == TransactionType::default()
 }
