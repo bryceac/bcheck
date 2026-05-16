@@ -35,6 +35,8 @@ pub struct Transaction {
 }
 
 impl Transaction {
+
+    /// a builder that can be used to create a transaction.
     pub fn builder() ->  TransactionBuilder {
         TransactionBuilder::default()
     }
@@ -125,6 +127,12 @@ impl PartialEq for Transaction {
 impl fmt::Display for Transaction {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(f, "{}", self.to_string())
+    }
+}
+
+impl Default for Transaction {
+    fn default() -> Self {
+        Self::builder().build()
     }
 }
 
