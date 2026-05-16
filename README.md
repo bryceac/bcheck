@@ -10,7 +10,7 @@
 
 ## Notes
 
-This crate has been tested with Rust 1.59.0 on macOS and with Rust on Windows. It is not known if it will work in earlier versions, though it should if the dependencies are also backwards compatible.
+This crate has been tested with Rust 1.93.0 on macOS and with Rust on Windows. It is not known if it will work in earlier versions, though it should if the dependencies are also backwards compatible.
 
 ### Why Create this library
 
