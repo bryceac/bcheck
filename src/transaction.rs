@@ -258,7 +258,7 @@ pub mod transaction_date_format {
     pub const FORMAT: &'static str = "%Y-%m-%d";
 
     /// serialize dates as strings. This is typically not used directly, as serde grabs it automatically.
-    pub fn serialize<S>(date: &DateTime<Local>, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
+    pub fn serialize<S>(date: &NaiveDate, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
         let date_string = format!("{}", date.format(&FORMAT));
         serializer.serialize_str(&date_string)
     }
@@ -289,6 +289,6 @@ fn today() -> NaiveDate {
     Local::now().date_naive()
 }
 
-fn is_default_type(t: TransactionType) -> bool {
-    t == TransactionType::default()
+fn is_default_type(t: &TransactionType) -> bool {
+    t.clone() == TransactionType::default()
 }
