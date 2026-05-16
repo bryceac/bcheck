@@ -240,7 +240,7 @@ impl TransactionBuilder {
     /**
      * create a transaction from the given information.
      * If no parameters were set by the respective setter methods,
-     * default values will be provided.
+     * default values will be provided for any and all without values.
      */
     pub fn build(&self) -> Transaction {
         Transaction { 
