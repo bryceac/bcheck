@@ -10,9 +10,6 @@ use chrono::prelude::*;
 // import OrderedFloat, so that transactions can be compared by amount
 use ordered_float::OrderedFloat;
 
-// import to use regex verification
-use regex::Regex;
-
 // import to allow formatting as string.
 use std::fmt;
 
@@ -222,7 +219,7 @@ impl TransactionBuilder {
      * as a withdrawal.
      */
     pub fn set_amount_and_type(&mut self, a: f64) -> &mut Self {
-        self.amount = Some(abs(a));
+        self.amount = Some(a.abs());
 
         self.transaction_type = if a > 0.0 {
             Some(TransactionType::Deposit)
@@ -234,7 +231,9 @@ impl TransactionBuilder {
     }
 
     pub fn set_reconciled(&mut self, r: bool) -> &mut Self {
-        self.is_reconciled = Some(r)
+        self.is_reconciled = Some(r);
+
+        self
     }
 
     /**
@@ -246,11 +245,11 @@ impl TransactionBuilder {
         Transaction { 
             date: self.date.unwrap_or(today()), 
             check_number: self.check_number, 
-            category: self.category, 
-            vendor: self.vendor.unwrap_or(String::default()), 
-            memo: self.memo.unwrap_or(""), 
+            category: self.category.clone(), 
+            vendor: self.vendor.clone().unwrap_or(String::default()), 
+            memo: self.memo.clone().unwrap_or(String::default()), 
             amount: OrderedFloat::<f64>(self.amount.unwrap_or(0.0)), 
-            transaction_type: self.transaction_type.unwrap_or(TransactionType::Withdrawal), 
+            transaction_type: self.transaction_type.clone().unwrap_or(TransactionType::Withdrawal), 
             is_reconciled: self.is_reconciled.unwrap_or(false) 
         }
     }
@@ -274,22 +273,12 @@ pub mod transaction_date_format {
     }
 
     /// deserialize dates from strings. Like the serialize method, this is typically never used.
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<DateTime<Local>, D::Error> where D: Deserializer<'de>, {
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<NaiveDate, D::Error> where D: Deserializer<'de>, {
         let date_string = String::deserialize(deserializer)?;
         let naive_date = NaiveDate::parse_from_str(&date_string, FORMAT).map_err(serde::de::Error::custom)?;
-        let naive_datetime = naive_date.and_hms_opt(0, 0, 0).unwrap();
 
-        let local_datetime = Local.from_local_datetime(&naive_datetime).unwrap();
-
-        Ok(local_datetime)
+        Ok(naive_date)
     }
-
-    /// verify a given string uses the appropriate date format.
-    /* pub fn is_proper_format(s: &str) -> bool {
-        let re = Regex::new(r"^\d{4}-\d{1,2}-\d{1,2}$").unwrap();
-
-        re.is_match(s)
-    } */
 }
 
 // create functions for use with setting default values.
