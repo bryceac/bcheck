@@ -259,9 +259,11 @@ mod tests {
         let expected_transaction = Transaction::builder()
         .set_date("2021-7-8")
         .set_check_number(1260)
+        .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
         .set_memo("Open Account")
         .set_amount_and_type(500.0)
+        .set_reconciled(true)
         .build();
 
         assert_eq!(Transaction::from_string(transaction_string), expected_transaction)
@@ -272,6 +274,7 @@ mod tests {
         let transaction_string = "2021-07-08\t\tN\tGifts\tFake Street Electronics\tHead set\t\t200.00";
         let expected_transaction = Transaction::builder()
         .set_date("2021-7-8")
+        .set_category("Gifts")
         .set_vendor("Fake Street Electronics")
         .set_memo("Head set")
         .set_amount_and_type(-200.0)

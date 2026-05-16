@@ -57,7 +57,13 @@ impl Transaction {
         .set_category(components[3].to_string().as_str())
         .set_vendor(components[4].to_string().as_str())
         .set_memo(components[5].to_string().as_str())
-        .set_amount_and_type(components[6].parse::<f64>().unwrap_or(0.0))
+        .set_amount_and_type(if let Ok(credit) = components[6].parse::<f64>() {
+            credit
+        } else {
+            let withdrawal = components[7].parse::<f64>().ok().unwrap_or(0.0);
+
+            if withdrawal > 0.0 { withdrawal*-1.0 } else { withdrawal }
+        })
         .set_reconciled(components[2].to_string() == "Y")
         .build()
     }
