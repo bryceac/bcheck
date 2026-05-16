@@ -4,8 +4,6 @@ use serde::{ Serialize, Deserialize, Serializer, Deserializer };
 // import custom enumeration, so that is can be lined up properly.
 use crate::transaction_type::TransactionType;
 
-use crate::LocalDateTimeStringExt;
-
 // import chrono crate, so that ate can be included in seriallization and properly set.
 use chrono::prelude::*;
 
@@ -63,7 +61,7 @@ impl Transaction {
      */
     pub fn from(date: Option<&str>, check_number: Option<u32>, category: Option<&str>, vendor: &str, memo: &str, amount: f64, transaction_type: TransactionType, is_reconciled: bool) -> Result<Transaction, String> {
         if let Some(date_string) = date {
-            match date_string.local_datetime() {
+            /* match date_string.local_datetime() {
                 Ok(date_time) => Ok(Transaction {
                     date: date_time,
                     check_number,
@@ -79,7 +77,7 @@ impl Transaction {
                     is_reconciled
                 }),
                 Err(error) => Err(error)
-            }
+            } */
         } else {
             Ok(Transaction {
                 date: Local::now(),
@@ -102,7 +100,7 @@ impl Transaction {
     pub fn from_string(s: &str) -> Transaction {
         let components: Vec<&str> = s.split('\t').collect();
 
-        Transaction {
+        /* Transaction {
             date: if let Ok(transaction_date) = components[0].to_string().local_datetime() {
                 transaction_date
             } else {
@@ -135,7 +133,7 @@ impl Transaction {
                 TransactionType::Deposit
             },
             is_reconciled: components[2].to_string() == "Y"
-        }
+        } */
     }
 
     /// presents a string version of the transaction.
@@ -235,11 +233,11 @@ pub mod transaction_date_format {
     }
 
     /// verify a given string uses the appropriate date format.
-    pub fn is_proper_format(s: &str) -> bool {
+    /* pub fn is_proper_format(s: &str) -> bool {
         let re = Regex::new(r"^\d{4}-\d{1,2}-\d{1,2}$").unwrap();
 
         re.is_match(s)
-    }
+    } */
 }
 
 // create functions for use with setting default values.

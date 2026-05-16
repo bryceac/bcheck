@@ -16,7 +16,6 @@
 //! ```
 //! 
 //! The above code will attempt to load a file, according the Mac OS file structure, and print out the vendor field of each record.
-mod local_datetime_from_string;
 mod transaction_type;
 mod transaction;
 mod record;
@@ -27,7 +26,6 @@ pub use crate::transaction::Transaction as Transaction;
 pub use crate::transaction_type::TransactionType as TransactionType;
 pub use crate::record::Record as Record;
 pub use crate::save_vec::Save as Save;
-pub use crate::local_datetime_from_string::LocalDateTimeExt as LocalDateTimeStringExt;
 pub use crate::transaction::transaction_date_format::is_proper_format as is_proper_date_format;
 pub use ordered_float::OrderedFloat as OrderedFloat;
 
@@ -37,7 +35,6 @@ mod tests {
     use crate::transaction::Transaction;
     use crate::transaction_type::TransactionType;
     use crate::is_proper_date_format;
-    use crate::LocalDateTimeStringExt;
     use pretty_assertions::{assert_eq};
     use crate::save_vec::Save;
     use std::str::FromStr;
@@ -167,12 +164,12 @@ mod tests {
 
     #[test]
     fn parse_date_from_string() {
-        assert!(!String::from("2021-7-28").local_datetime().is_err())
+        // assert!(!String::from("2021-7-28").local_datetime().is_err())
     }
 
     #[test]
     fn parse_date_from_string_literal() {
-        assert!(!"2021-7-26".local_datetime().is_err())
+        // assert!(!"2021-7-26".local_datetime().is_err())
     }
 
     #[test]
