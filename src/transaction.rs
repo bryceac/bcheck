@@ -39,8 +39,8 @@ pub struct Transaction {
 
 impl Transaction {
     /// create empty Transaction object.
-    pub fn new() -> Transaction {
-        Transaction {
+    /* pub fn new() -> Transaction {
+        /* Transaction {
             date: Local::now(),
             check_number: None,
             category: None,
@@ -50,50 +50,7 @@ impl Transaction {
             transaction_type: TransactionType::Withdrawal,
             is_reconciled: default_reconciled()
 
-        }
-    }
-
-    /**
-     * Create a transaction object with given values.
-     * This function will throw an Error if a given date string is not in the proper format, which is "yyyy-mm-dd" or "yyyy-m-d".
-     * # Example
-     * ```let transaction = Transaction::from(None, Some(1260), Some("Opening Balance"), "Sam Hill Credit Union", "Open Account", 500 as f64, TransactionType::Deposit, false);```
-     */
-    pub fn from(date: Option<&str>, check_number: Option<u32>, category: Option<&str>, vendor: &str, memo: &str, amount: f64, transaction_type: TransactionType, is_reconciled: bool) -> Result<Transaction, String> {
-        if let Some(date_string) = date {
-            /* match date_string.local_datetime() {
-                Ok(date_time) => Ok(Transaction {
-                    date: date_time,
-                    check_number,
-                    category: if let Some(category) = category {
-                        Some(String::from(category))
-                    } else {
-                        None
-                    },
-                    vendor: String::from(vendor),
-                    memo: String::from(memo),
-                    amount: OrderedFloat(amount),
-                    transaction_type,
-                    is_reconciled
-                }),
-                Err(error) => Err(error)
-            } */
-        } else {
-            Ok(Transaction {
-                date: Local::now(),
-                check_number,
-                category: if let Some(category) = category {
-                    Some(String::from(category))
-                } else {
-                    None
-                },
-                vendor: String::from(vendor),
-                memo: String::from(memo),
-                amount: OrderedFloat(amount),
-                transaction_type,
-                is_reconciled
-            })
-        }
+        } */
     }
 
     /// create a transaction directly from a string.
@@ -134,7 +91,7 @@ impl Transaction {
             },
             is_reconciled: components[2].to_string() == "Y"
         } */
-    }
+    } */
 
     /// presents a string version of the transaction.
     pub fn to_string(&self) -> String {
@@ -201,6 +158,70 @@ impl PartialEq for Transaction {
 impl fmt::Display for Transaction {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         write!(f, "{}", self.to_string())
+    }
+}
+
+#[derive(Default)]
+pub struct TransactionBuilder {
+    date: Option<NaiveDate>,
+    check_number: Option<u32>,
+    category: Option<String>,
+    vendor: Option<String>,
+    memo: Option<String>,
+    amount: Option<f64>,
+    transaction_type: Option<TransactionType>,
+    is_reconciled: Option<bool>
+}
+
+impl TransactionBuilder {
+    pub fn set_date(&mut self, d: &str) -> &mut Self {
+        self.date = if let Ok(naive_date) = NaiveDate::parse_from_str(d, transaction_date_format::FORMAT) {
+            Some(naive_date)
+        } else {
+            Some(today())
+        };
+
+        self
+    }
+
+    pub fn set_check_number(&mut self, c: u32) -> &mut Self {
+        self.check_number = Some(c)
+
+        self
+    }
+
+    pub fn set_category(&mut self, c: &str) -> &mut Self {
+        self.category = Some(c)
+
+        self
+    }
+
+    pub fn set_vendor(&mut self, v: &str) -> &mut Self {
+        self.vendor = Some(v.to_string())
+
+        self
+    }
+
+    pub fn set_memo(&mut self, m: &str) -> &mut Self {
+        self.memo = Some(m);
+
+        self
+    }
+
+    pub fn set_amount_and_type(&mut self, a: f64) -> &mut Self {
+        self.amount = Some(abs(a));
+
+        self.transaction_type = if a > 0.0 {
+            Some(TransactionType::Deposit)
+        } else {
+            Some(TransactionType::Withdrawal)
+        };
+
+        self
+    }
+
+    pub fn set_reconciled(&mut self, r: bool) -> &mut Self {
+        self.is_reconciled = Some(r)
     }
 }
 
