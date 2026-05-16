@@ -27,10 +27,7 @@ pub struct Record {
 impl Record {
     /// create a new empty Record object.
     pub fn new() -> Record {
-        Record {
-            id: default_id(),
-            transaction: Transaction::new()
-        }
+        Record::from("", Transaction::default())
     }
 
     /**
