@@ -29,7 +29,7 @@ pub struct Transaction {
     pub vendor: String,
     #[serde(default = "String::new", skip_serializing_if = "String::is_empty")]
     pub memo: String,
-    #[serde(default = "default_decimal")]
+    #[serde(default = "default_decimal", with = "decimal")]
     pub amount: D64,
     #[serde(rename = "type", default="TransactionType::default", skip_serializing_if = "is_default_type")]
     pub transaction_type: TransactionType,
@@ -291,7 +291,7 @@ pub mod decimal {
         serializer.serialize_f64(float_value)
     }
 
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<D64, D::Error> where D: Deserializer, {
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<D64, D::Error> where D: Deserializer<'de>, {
         let float_value = f64::deserialize(deserializer)?;
         Ok(D64::from_f64(float_value))
     }
