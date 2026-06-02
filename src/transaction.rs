@@ -7,9 +7,6 @@ use crate::transaction_type::TransactionType;
 // import chrono crate, so that ate can be included in seriallization and properly set.
 use chrono::prelude::*;
 
-// import OrderedFloat, so that transactions can be compared by amount
-// use ordered_float::OrderedFloat;
-
 // import fastnum, for decimal use.
 use fastnum::D64;
 
