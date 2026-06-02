@@ -8,7 +8,10 @@ use crate::transaction_type::TransactionType;
 use chrono::prelude::*;
 
 // import OrderedFloat, so that transactions can be compared by amount
-use ordered_float::OrderedFloat;
+// use ordered_float::OrderedFloat;
+
+// import fastnum, for decimal use.
+use fastnum::D64;
 
 // import to allow formatting as string.
 use std::fmt;
@@ -27,7 +30,7 @@ pub struct Transaction {
     #[serde(default = "String::new", skip_serializing_if = "String::is_empty")]
     pub memo: String,
     #[serde(default = "default_float")]
-    pub amount: OrderedFloat<f64>,
+    pub amount: D64,
     #[serde(rename = "type", default="TransactionType::default", skip_serializing_if = "is_default_type")]
     pub transaction_type: TransactionType,
     #[serde(default = "default_reconciled", skip_serializing_if = "is_default_reconciled")]
