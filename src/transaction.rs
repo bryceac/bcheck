@@ -283,6 +283,20 @@ pub mod transaction_date_format {
     }
 }
 
+pub mod decimal {
+    use super::*;
+
+    pub fn serialize<S>(decimal: D64, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
+        let float_value = decimal.to_f64();
+        serializer.serialize_f64(float_value)
+    }
+
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<D64, D::Error> where D: Deserializer, {
+        let float_value = f64::deserialize(deserializer)?;
+        Ok(D64::from_f64(float_value))
+    }
+}
+
 // create functions for use with setting default values.
 fn default_decimal() -> D64 {
     D64::from_f64(0.0)
