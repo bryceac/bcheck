@@ -29,7 +29,7 @@ pub struct Transaction {
     pub vendor: String,
     #[serde(default = "String::new", skip_serializing_if = "String::is_empty")]
     pub memo: String,
-    #[serde(default = "default_float")]
+    #[serde(default = "default_decimal")]
     pub amount: D64,
     #[serde(rename = "type", default="TransactionType::default", skip_serializing_if = "is_default_type")]
     pub transaction_type: TransactionType,
@@ -154,7 +154,7 @@ pub struct TransactionBuilder {
     category: Option<String>,
     vendor: String,
     memo: String,
-    amount: f64,
+    amount: D64,
     transaction_type: TransactionType,
     is_reconciled: bool
 }
@@ -221,7 +221,7 @@ impl TransactionBuilder {
      * as a withdrawal.
      */
     pub fn set_amount_and_type(&mut self, a: f64) -> &mut Self {
-        self.amount = a.abs();
+        self.amount = D64::from_f64(a.abs());
 
         self.transaction_type = if a > 0.0 {
             TransactionType::Deposit
@@ -250,7 +250,7 @@ impl TransactionBuilder {
             category: self.category.clone(), 
             vendor: self.vendor.clone(), 
             memo: self.memo.clone(), 
-            amount: OrderedFloat::<f64>(self.amount), 
+            amount: self.amount, 
             transaction_type: self.transaction_type.clone(), 
             is_reconciled: self.is_reconciled 
         }
@@ -284,8 +284,8 @@ pub mod transaction_date_format {
 }
 
 // create functions for use with setting default values.
-fn default_float() -> OrderedFloat<f64> {
-    OrderedFloat::<f64>(0.0)
+fn default_decimal() -> D64 {
+    D64::from_f64(0.0)
 }
 
 fn default_reconciled() -> bool {
