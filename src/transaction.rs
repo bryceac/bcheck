@@ -286,7 +286,7 @@ pub mod transaction_date_format {
 pub mod decimal {
     use super::*;
 
-    pub fn serialize<S>(decimal: D64, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
+    pub fn serialize<S>(decimal: &D64, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
         let float_value = decimal.to_f64();
         serializer.serialize_f64(float_value)
     }
