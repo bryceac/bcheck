@@ -41,7 +41,7 @@ mod tests {
     #[test]
     fn create_record_with_category() {
         let transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
@@ -61,7 +61,7 @@ mod tests {
     #[test]
     fn serialize_record_containing_category() {
         let transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
@@ -81,7 +81,7 @@ mod tests {
     #[test]
     fn deserialize_record_containing_category() {
         let transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
@@ -101,7 +101,7 @@ mod tests {
     #[test]
     fn serialize_record() {
         let transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_vendor("Sam Hill Credit Union")
         .set_memo("Open Account")
@@ -122,7 +122,7 @@ mod tests {
         let expected_records: Vec<Record> = vec![
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
@@ -133,7 +133,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
                 .set_amount_and_type(-200.0)
@@ -143,7 +143,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Velociraptor Entertainment")
                 .set_amount_and_type(50_000.0)
                 .build();
@@ -212,7 +212,7 @@ mod tests {
         let expected_string = String::from("2021-07-08\t1260\tY\tOpening Balance\tSam Hill Credit Union\tOpen Account\t500.00\t");
 
         let transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
@@ -228,7 +228,7 @@ mod tests {
     fn withdrawal_transaction_to_string() {
         let expected_string = "2021-07-08\t\tN\tGifts\tFake Street Electronics\tHead set\t\t200.00";
         let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_category("Gifts")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
@@ -242,7 +242,7 @@ mod tests {
     fn record_to_string() {
         let expected_string = "FF04C3DC-F0FE-472E-8737-0F4034C049F0\t2021-07-08\t1260\tY\tOpening Balance\tSam Hill Credit Union\tOpen Account\t500.00\t";
         let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_category("Opening Balance")
                 .set_vendor("Sam Hill Credit Union")
@@ -261,7 +261,7 @@ mod tests {
         let transaction_string = "2021-07-08\t1260\tY\tOpening Balance\tSam Hill Credit Union\tOpen Account\t500.00\t";
 
         let expected_transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_check_number(1260)
         .set_category("Opening Balance")
         .set_vendor("Sam Hill Credit Union")
@@ -277,7 +277,7 @@ mod tests {
     fn withdrawal_transaction_from_string() {
         let transaction_string = "2021-07-08\t\tN\tGifts\tFake Street Electronics\tHead set\t\t200.00";
         let expected_transaction = Transaction::builder()
-        .set_date("2021-7-8")
+        .set_date("2021-07-08")
         .set_category("Gifts")
         .set_vendor("Fake Street Electronics")
         .set_memo("Head set")
@@ -291,7 +291,7 @@ mod tests {
     fn record_from_string() {
         let transaction_string = "FF04C3DC-F0FE-472E-8737-0F4034C049F0\t2021-07-08\t1260\tY\tOpening Balance\tSam Hill Credit Union\tOpen Account\t500.00\t";
         let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
@@ -308,7 +308,7 @@ mod tests {
         let records: Vec<Record> = vec![
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
@@ -319,7 +319,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
                 .set_amount_and_type(-200.0)
@@ -329,7 +329,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Velociraptor Entertainment")
                 .set_amount_and_type(50_000.0)
                 .build();
@@ -346,7 +346,7 @@ mod tests {
         let records: Vec<Record> = vec![
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
@@ -357,7 +357,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
                 .set_amount_and_type(-200.0)
@@ -367,7 +367,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Velociraptor Entertainment")
                 .set_amount_and_type(50_000.0)
                 .build();
@@ -384,7 +384,7 @@ mod tests {
         let expected_records: Vec<Record> = vec![
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_check_number(1260)
                 .set_vendor("Sam Hill Credit Union")
                 .set_memo("Open Account")
@@ -395,7 +395,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Fake Street Electronics")
                 .set_memo("Head set")
                 .set_amount_and_type(-200.0)
@@ -405,7 +405,7 @@ mod tests {
             },
             {
                 let transaction = Transaction::builder()
-                .set_date("2021-7-8")
+                .set_date("2021-07-08")
                 .set_vendor("Velociraptor Entertainment")
                 .set_amount_and_type(50_000.0)
                 .build();
