@@ -4,8 +4,8 @@ use serde::{ Serialize, Deserialize, Serializer, Deserializer };
 // import custom enumeration, so that is can be lined up properly.
 use crate::transaction_type::TransactionType;
 
-// import chrono crate, so that ate can be included in seriallization and properly set.
-use chrono::prelude::*;
+// import jiff Date for serialization and such
+use jiff::{ ZonedDateTime, civil::Date };
 
 // import fastnum, for decimal use.
 use fastnum::D64;
@@ -16,9 +16,8 @@ use std::fmt;
 /// Represent a transaction made.
 #[derive(Clone, Debug, Serialize, Deserialize, Eq, PartialOrd, Ord)]
 pub struct Transaction {
-    #[serde(with = "transaction_date_format")]
     #[serde(default = "today")]
-    pub date: NaiveDate,
+    pub date: Date,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub check_number: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,7 @@ impl Default for Transaction {
 
 #[derive(Default)]
 pub struct TransactionBuilder {
-    date: Option<NaiveDate>,
+    date: Option<Date>,
     check_number: Option<u32>,
     category: Option<String>,
     vendor: String,
@@ -259,7 +258,7 @@ impl TransactionBuilder {
  * module containing stuff to deal with serializing, deserializing, and verifying dates.
  * This module is only made public, to help ease verification of date format.
  */
-pub mod transaction_date_format {
+/* pub mod transaction_date_format {
     use super::*;
 
     /// the format for the date that is expected.
@@ -267,18 +266,18 @@ pub mod transaction_date_format {
 
     /// serialize dates as strings. This is typically not used directly, as serde grabs it automatically.
     pub fn serialize<S>(date: &NaiveDate, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
-        let date_string = format!("{}", date.format(&FORMAT));
+        let date_string = format!("{}", date.to_string());
         serializer.serialize_str(&date_string)
     }
 
     /// deserialize dates from strings. Like the serialize method, this is typically never used.
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<NaiveDate, D::Error> where D: Deserializer<'de>, {
+    pub fn deserialize<'de, D>(deserializer: D) -> Result<Date, D::Error> where D: Deserializer<'de>, {
         let date_string = String::deserialize(deserializer)?;
-        let naive_date = NaiveDate::parse_from_str(&date_string, FORMAT).map_err(serde::de::Error::custom)?;
+        let naive_date = date_string.parse()?;
 
         Ok(naive_date)
     }
-}
+} */
 
 pub mod decimal {
     use super::*;
@@ -307,8 +306,8 @@ fn is_default_reconciled(v: &bool) -> bool {
     *v == default_reconciled()
 }
 
-fn today() -> NaiveDate {
-    Local::now().date_naive()
+fn today() -> Date {
+	ZonedDateTime::now().date()
 }
 
 fn is_default_type(t: &TransactionType) -> bool {
