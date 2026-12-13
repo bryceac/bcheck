@@ -73,7 +73,7 @@ impl Transaction {
     pub fn to_string(&self) -> String {
         let mut transaction_string = String::new();
 
-        let date_string = format!("{}\t", self.date.format("%Y-%m-%d"));
+        let date_string = format!("{}\t", self.date.to_string());
 
         transaction_string.push_str(&date_string);
 
@@ -163,7 +163,7 @@ impl TransactionBuilder {
      * or cannot be parsed, the current date will be assigned.
     */
     pub fn set_date(&mut self, d: &str) -> &mut Self {
-        self.date = if let Ok(naive_date) = NaiveDate::parse_from_str(d, transaction_date_format::FORMAT) {
+        self.date = if let Ok(naive_date) = d.parse::<Date>() {
             Some(naive_date)
         } else {
             Some(today())
@@ -252,32 +252,6 @@ impl TransactionBuilder {
         }
     }
 }
-
-// create module to custom the serialization and deserialization of dates.
-/** 
- * module containing stuff to deal with serializing, deserializing, and verifying dates.
- * This module is only made public, to help ease verification of date format.
- */
-/* pub mod transaction_date_format {
-    use super::*;
-
-    /// the format for the date that is expected.
-    pub const FORMAT: &'static str = "%Y-%m-%d";
-
-    /// serialize dates as strings. This is typically not used directly, as serde grabs it automatically.
-    pub fn serialize<S>(date: &NaiveDate, serializer: S) -> Result<S::Ok, S::Error> where S: Serializer, {
-        let date_string = format!("{}", date.to_string());
-        serializer.serialize_str(&date_string)
-    }
-
-    /// deserialize dates from strings. Like the serialize method, this is typically never used.
-    pub fn deserialize<'de, D>(deserializer: D) -> Result<Date, D::Error> where D: Deserializer<'de>, {
-        let date_string = String::deserialize(deserializer)?;
-        let naive_date = date_string.parse()?;
-
-        Ok(naive_date)
-    }
-} */
 
 pub mod decimal {
     use super::*;
